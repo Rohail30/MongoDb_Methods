@@ -20,6 +20,45 @@ const users = db.collection("users");
 
 ## 🔹 Create / Insert
 
+
+
+## Create a New Document
+
+### Method 1: `new User(...)` + `.save()`
+
+```js
+import User from "./models/User.js";
+
+const user = new User({
+  name: "Alice",
+  email: "alice@example.com",
+  age: 22,
+  hobbies: ["reading", "music"]
+});
+
+await user.save();  // actually writes to MongoDB
+console.log("User created:", user);
+```
+
+---
+
+### Method 2: `User.create(...)`
+
+```js
+const user = await User.create({
+  name: "Bob",
+  email: "bob@example.com",
+  age: 30,
+  hobbies: ["sports", "traveling"]
+});
+
+console.log("User created:", user);
+```
+
+👉 `User.create()` is basically shorthand for `new User(...)` + `.save()` in one step.
+
+---
+
 ### Insert One
 
 ```js
